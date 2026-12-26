@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { supabase } from '../lib/supabase'
 
 function InsightsCard({ expenses, theme }) {
     const [insights, setInsights] = useState(null)
@@ -27,7 +28,7 @@ function InsightsCard({ expenses, theme }) {
         try {
             setLoading(true)
             setError('')
-            setInsights([])
+            setInsights(null)
 
             const last30DaysExpenses = expenses.filter((expense) => {
                 const expenseDate = new Date(expense.date)
@@ -37,9 +38,14 @@ function InsightsCard({ expenses, theme }) {
                 return diffDays <= 30
             })
 
-            const response = await fetch('http://localhost:5005/api/insights', {
+            const { data: { session } } = await supabase.auth.getSession()
+
+            const response = await fetch('/api/insights', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${session?.access_token || ''}`,
+                },
                 body: JSON.stringify({ expenses: last30DaysExpenses }),
             })
 
@@ -49,7 +55,7 @@ function InsightsCard({ expenses, theme }) {
                 throw new Error(data.error || 'Failed to fetch insights')
             }
 
-            setInsights(data.insights || [])
+            setInsights(data.insights || null)
         } catch (error) {
             console.error(error)
             setError(error.message)

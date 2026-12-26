@@ -6,7 +6,7 @@
 
 
 <p align="center">
-  <a href="https://spend-wise-2hgzmsrti-adityakaushik11s-projects.vercel.app">
+  <a href="https://spend-wise-wine.vercel.app">
     <img src="https://img.shields.io/badge/Live%20Demo-Visit%20SpendWise-6C47FF?style=for-the-badge&logo=vercel&logoColor=white" />
   </a>
   <a href="https://github.com/AdityaKaushik11/SpendWise">
@@ -50,7 +50,7 @@ The goal is simple: help users understand **where their money goes**, identify b
 ## 🌐 Live Demo
 
 **Try SpendWise here:**  
-[spend-wise-2hgzmsrti-adityakaushik11s-projects.vercel.app](https://spend-wise-2hgzmsrti-adityakaushik11s-projects.vercel.app)
+[spend-wise-wine.vercel.app](https://spend-wise-wine.vercel.app)
 
 ---
 

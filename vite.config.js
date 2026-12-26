@@ -5,4 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    // `npm run server` serves the API locally
+    proxy: { '/api': 'http://localhost:5005' },
+  },
 })
